@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><meta name="theme-color" content="#0a0c1e"><title>أصداء النور — لعبة تعاونية</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<div class="stars"></div>
+<main id="app">
+  <section id="offline" class="screen warning hidden"><span>⚠</span><h1>شغّل اللعبة أولاً</h1><p>تم فتح ملف اللعبة مباشرة، ولذلك لن تعمل الغرف. افتح <b>start-game.bat</b> من مجلد اللعبة، ثم استخدم الرابط الذي يفتح تلقائياً.</p></section>
+  <section id="home" class="screen hero">
+    <div class="brand-mark">✦</div><p class="eyebrow">لعبة قصصية تعاونية للاعبين</p><h1>أصداء <em>النور</em></h1>
+    <p class="lead">اختياركما يكتب مصير مدينة فقدت ذاكرتها. أمامكما 30 ثانية في كل قرار — وصوتان لا يكتملان إلا معاً.</p>
+    <div class="card form-card"><label for="name">اسمك في القصة</label><input id="name" maxlength="18" placeholder="مثال: سارة" autocomplete="nickname"><div class="buttons"><button id="create" class="primary">أنشئ غرفة جديدة</button><button id="toggleJoin" class="quiet">لدي رمز دعوة</button></div><div id="joinBox" class="join hidden"><input id="roomCode" maxlength="6" placeholder="رمز من 6 أحرف" autocomplete="off"><button id="join" class="primary">انضم الآن</button></div><p id="homeError" class="error" aria-live="polite"></p></div>
+    <p class="footnote">لا توجد إعلانات أو تسجيل حساب. غرفة واحدة · قصة واحدة · صديقان.</p>
+  </section>
+  <section id="lobby" class="screen hidden"><p class="eyebrow">غرفتكم الخاصة جاهزة</p><h2>الرمز: <button id="copyCode" class="code" title="انسخ الرمز"></button></h2><p class="lead small">أرسل هذا الرمز لصديقك، أو انسخ رابط اللعبة وأعطه الرمز.</p><div id="players" class="players"></div><div class="card tip"><b>كيف تلعبان؟</b><p>اختارا في الوقت نفسه. لا يظهر اختيارك لصديقك إلا بعد أن يختار أو ينتهي الوقت.</p></div><button id="start" class="primary wide">ابدأ المغامرة</button><p id="lobbyNote" class="status" aria-live="polite">بانتظار اللاعب الثاني...</p></section>
+  <section id="game" class="screen hidden"><header><div><p id="chapter" class="eyebrow"></p><div id="progress" class="dots"></div></div><div class="timer"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="18"></circle><circle id="ring" cx="22" cy="22" r="18"></circle></svg><strong id="time">30</strong></div></header><article class="story"><span class="glyph">✦</span><p id="story"></p></article><h2 id="question"></h2><p id="guidance" class="status">اختارا بسرعة وبهدوء.</p><div id="choices" class="choices"></div><p id="choiceStatus" class="status" aria-live="polite"></p></section>
+  <section id="reveal" class="screen hidden"><span class="brand-mark">✦</span><p class="eyebrow" id="revealTitle"></p><h2 id="revealText"></h2><div class="waiting"><i></i><i></i><i></i></div><p class="status">المشهد التالي يقترب...</p></section>
+  <section id="ending" class="screen hidden"><span class="brand-mark sun">☀</span><p class="eyebrow">اكتملت الحكاية</p><h1 id="endingTitle"></h1><p id="endingText" class="lead ending-copy"></p><div class="card answers"><h3>ما وراء النهاية</h3><div id="answers"></div></div><div id="teamScore" class="team-score"></div><button class="quiet" onclick="location.reload()">ابدأ قصة جديدة</button></section>
+</main><div id="toast" role="status"></div><script src="app.js"></script></body></html>

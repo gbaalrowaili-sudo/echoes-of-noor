@@ -1,0 +1,9 @@
+{
+  "name": "echoes-of-noor",
+  "version": "2.0.0",
+  "private": true,
+  "description": "لعبة قصصية عربية تعاونية للاعبين — بدون أي حزم خارجية",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=18" }
+}
